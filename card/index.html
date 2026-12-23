@@ -7,7 +7,7 @@
 <title>가구연구소 | 모바일 명함</title>
 <meta name="description" content="가구연구소 조영란 실장 모바일 명함. 전화 010-9813-9812 · 이메일 jyr@hanmail.net · 인스타그램 @base_jyr">
 <link rel="canonical" href="https://gagulab.co.kr/card/">
-<meta name="theme-color" content="#f2f0e9">
+<meta name="theme-color" content="#F6F3EE">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="가구연구소">
@@ -34,13 +34,17 @@
 
 <style>
 :root{
-  --bg:#f2f0e9;
-  --ink:#231f1b;
-  --ink-soft:#4a443c;
-  --muted:#5b544a;
-  --foot:#6f685c;
-  --line:#2b2723;
-  --paper:#f8f6f2;
+  --backdrop:#EAE5DC;
+  --paper:#F6F3EE;
+  --accent:#C85E3A;
+  --accent-deep:#B24F2E;
+  --accent-press:#9E4426;
+  --tint:#F2E4DC;
+  --ink:#262421;
+  --muted:#69625A;
+  --line:#DDD5C9;
+  --btn-line:#D6CEC1;
+  --btn-bg:#FFFDFB;
   --serif:'Hahmlet','Noto Serif KR','Batang',Georgia,serif;
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
   --cond:'Barlow Condensed','Pretendard Variable',Pretendard,sans-serif;
@@ -49,118 +53,201 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--sans);font-size:17px;line-height:1.5;
+  margin:0;min-height:100vh;min-height:100dvh;
+  padding:36px 20px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--backdrop);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.5;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 a{color:inherit}
-::selection{background:#e2dbcd;color:#231f1b}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+::selection{background:var(--tint);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 
+/* ---------- 카드 (데스크톱: 책상 위 명함) ---------- */
 .card{
-  width:100%;max-width:368px;margin:0 auto;
-  min-height:100vh;min-height:100dvh;
-  padding:clamp(60px,11vh,112px) 24px calc(44px + env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;
+  width:100%;max-width:420px;margin:auto;
+  padding:40px 32px 32px;
+  background:var(--paper);
+  border-radius:12px;
+  box-shadow:0 12px 40px rgba(38,36,33,.06);
 }
 
-/* ---------- 상단 워드마크 ---------- */
-.brand{text-align:center}
+/* ---------- 상단 헤더 바 ---------- */
+.topbar{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
 .wordmark{
-  margin:0;font-family:var(--serif);font-weight:500;
-  font-size:clamp(34px,9.6vw,42px);line-height:1.15;letter-spacing:.08em;
-  color:var(--ink);
+  margin:0;
+  font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.2;
+  letter-spacing:.04em;color:var(--ink);
 }
-.brand-sub{
-  margin:14px 0 0;font-family:var(--serif);font-weight:500;
-  font-size:11.5px;line-height:1.4;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--ink-soft);padding-left:.3em;
+.topbar-mark{
+  font-family:var(--cond);font-weight:600;font-size:12px;line-height:1;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);white-space:nowrap;
 }
 
-/* ---------- 인적사항 · 연락처 ---------- */
-.identity{margin-top:clamp(56px,13vh,132px)}
+/* ---------- 이름 블록 ---------- */
+.hero{margin-top:30px}
+.accent-bar{
+  display:block;width:28px;height:3px;margin-bottom:16px;
+  background:var(--accent);border-radius:2px;
+}
+.name-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px}
 .name{
-  margin:0;font-family:var(--serif);font-weight:600;
-  font-size:30px;line-height:1.25;letter-spacing:.06em;color:var(--ink);
+  margin:0;
+  font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.15;
+  letter-spacing:.01em;color:var(--ink);
 }
-.role{
-  margin:6px 0 0;font-family:var(--sans);font-weight:400;
-  font-size:15.5px;line-height:1.4;letter-spacing:.12em;color:var(--ink-soft);
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:25px;padding:0 10px;margin-top:4px;
+  border-radius:999px;background:var(--tint);color:var(--accent-deep);
+  font-family:var(--sans);font-weight:600;font-size:12.5px;line-height:1;
+  letter-spacing:.08em;
+}
+.tagline{
+  margin:10px 0 0;
+  font-family:var(--sans);font-weight:400;font-size:14px;line-height:1.55;
+  letter-spacing:.04em;color:var(--muted);
 }
 
-.contact{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start}
-.contact a{
-  display:inline-block;padding:5px 0;min-height:34px;
-  font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.45;
-  letter-spacing:.01em;color:var(--ink);text-decoration:none;
-  border-bottom:1px solid transparent;transition:border-color .18s ease,color .18s ease;
+/* ---------- 스튜디오 스펙 시트형 정보 행 ---------- */
+.specs{margin-top:28px;border-top:1px solid var(--line)}
+.spec-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:52px;padding:0 2px;
+  border-bottom:1px solid var(--line);
+  text-decoration:none;color:var(--ink);
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .18s ease;
 }
-.contact a:hover{border-bottom-color:var(--line)}
-.contact a:active{color:var(--ink-soft)}
+.spec-label{
+  flex:none;
+  font-family:var(--sans);font-weight:500;font-size:13px;line-height:1.4;
+  letter-spacing:.06em;color:var(--muted);
+  transition:color .18s ease;
+}
+.spec-value{
+  min-width:0;text-align:right;
+  font-family:var(--sans);font-weight:500;font-size:15.5px;line-height:1.4;
+  letter-spacing:.005em;color:var(--ink);
+  overflow-wrap:anywhere;
+  transition:color .18s ease;
+}
+.spec-row:hover .spec-label{color:var(--ink)}
+.spec-row:hover .spec-value{color:var(--accent-deep)}
+.spec-row:active{background:rgba(200,94,58,.05)}
 
 /* ---------- 버튼 ---------- */
-.actions{margin-top:30px;display:flex;flex-direction:column;gap:10px}
-.actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{
+.actions{margin-top:28px}
+.btn-primary{
   display:flex;align-items:center;justify-content:center;
-  min-height:50px;padding:0 12px;
-  border:1px solid var(--line);border-radius:3px;background:transparent;
-  font-family:var(--sans);font-weight:500;font-size:14px;line-height:1.2;
-  letter-spacing:.06em;color:var(--ink);text-decoration:none;
+  width:100%;height:52px;
+  border:1px solid var(--accent);border-radius:6px;
+  background:var(--accent);color:#FFFDF9;
+  font-family:var(--sans);font-weight:600;font-size:15.5px;line-height:1.2;
+  letter-spacing:.04em;text-decoration:none;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .1s ease;
+  transition:background-color .18s ease,border-color .18s ease,transform .08s ease;
 }
-.btn:hover{background:rgba(35,31,27,.06)}
-.btn:active{background:rgba(35,31,27,.12);transform:translateY(1px)}
-.btn-primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn-primary:hover{background:#39332c;border-color:#39332c}
-.btn-primary:active{background:#14110e;border-color:#14110e}
+.btn-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn-primary:active{background:var(--accent-press);border-color:var(--accent-press);transform:translateY(1px)}
+
+.btn-row{
+  margin-top:8px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+}
+.btn-ghost{
+  display:flex;align-items:center;justify-content:center;
+  height:46px;padding:0 4px;
+  border:1px solid var(--btn-line);border-radius:6px;
+  background:var(--btn-bg);color:var(--ink);
+  font-family:var(--sans);font-weight:500;font-size:13.5px;line-height:1.2;
+  letter-spacing:.02em;text-decoration:none;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .08s ease;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-deep);background:#FCF6F2}
+.btn-ghost:active{background:var(--tint);transform:translateY(1px)}
 
 /* ---------- 푸터 ---------- */
 .foot{
-  margin:auto 0 0;padding-top:56px;text-align:center;
-  font-family:var(--cond);font-weight:500;font-size:11px;line-height:1.4;
-  letter-spacing:.28em;text-transform:uppercase;color:var(--foot);
+  margin:30px 0 0;text-align:center;
+  font-family:var(--cond);font-weight:500;font-size:10.5px;line-height:1.5;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
 }
 
-@media (min-width:480px){
-  .card{padding-left:24px;padding-right:24px}
+/* ---------- 모바일: 크림지 한 장 ---------- */
+@media (max-width:520px){
+  body{
+    display:block;padding:0;
+    background:var(--paper);
+  }
+  .card{
+    max-width:none;min-height:100vh;min-height:100dvh;margin:0;
+    padding:calc(26px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom));
+    border-radius:0;box-shadow:none;
+    display:flex;flex-direction:column;
+  }
+  .name{font-size:36px}
+  .foot{margin-top:auto;padding-top:36px}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .btn,.contact a{transition:none}
-  .btn:active{transform:none}
+  .spec-row,.spec-label,.spec-value,.btn-primary,.btn-ghost{transition:none}
+  .btn-primary:active,.btn-ghost:active{transform:none}
 }
 </style>
 </head>
 <body>
 <main class="card">
-  <header class="brand">
+  <header class="topbar">
     <h1 class="wordmark">가구연구소</h1>
-    <p class="brand-sub">FURNITURE DESIGN STUDIO</p>
+    <span class="topbar-mark">GAGULAB</span>
   </header>
 
-  <section class="identity" aria-label="연락처">
-    <h2 class="name">조영란</h2>
-    <p class="role">실장</p>
-
-    <div class="contact">
-      <a href="tel:+821098139812">010-9813-9812</a>
-      <a href="mailto:jyr@hanmail.net">jyr@hanmail.net</a>
-      <a href="https://www.instagram.com/base_jyr/" target="_blank" rel="noopener noreferrer">@base_jyr</a>
+  <section class="hero" aria-label="인적사항">
+    <span class="accent-bar" aria-hidden="true"></span>
+    <div class="name-row">
+      <h2 class="name">조영란</h2>
+      <span class="badge">실장</span>
     </div>
+    <p class="tagline">가구 설계 · 맞춤 제작 스튜디오</p>
+  </section>
+
+  <section class="specs" aria-label="연락처">
+    <a class="spec-row" href="tel:+821098139812">
+      <span class="spec-label">전화</span>
+      <span class="spec-value">010-9813-9812</span>
+    </a>
+    <a class="spec-row" href="mailto:jyr@hanmail.net">
+      <span class="spec-label">이메일</span>
+      <span class="spec-value">jyr@hanmail.net</span>
+    </a>
+    <a class="spec-row" href="https://www.instagram.com/base_jyr/" target="_blank" rel="noopener noreferrer">
+      <span class="spec-label">인스타</span>
+      <span class="spec-value">@base_jyr</span>
+    </a>
+    <a class="spec-row" href="https://gagulab.co.kr" target="_blank" rel="noopener noreferrer">
+      <span class="spec-label">포트폴리오</span>
+      <span class="spec-value">gagulab.co.kr</span>
+    </a>
   </section>
 
   <nav class="actions" aria-label="바로가기">
-    <div class="actions-row">
-      <a class="btn" href="tel:+821098139812">전화번호</a>
-      <a class="btn" href="mailto:jyr@hanmail.net">이메일</a>
+    <a class="btn-primary" href="mailto:jyr@hanmail.net?subject=%5B%EA%B0%80%EA%B5%AC%EC%97%B0%EA%B5%AC%EC%86%8C%5D%20%EA%B0%80%EA%B5%AC%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98">가구 상담 문의하기</a>
+    <div class="btn-row">
+      <a class="btn-ghost" href="tel:+821098139812">전화</a>
+      <a class="btn-ghost" href="mailto:jyr@hanmail.net">메일</a>
+      <a class="btn-ghost" href="https://gagulab.co.kr" target="_blank" rel="noopener noreferrer">포트폴리오</a>
     </div>
-    <a class="btn" href="https://gagulab.co.kr" target="_blank" rel="noopener noreferrer">포트폴리오 보기</a>
-    <a class="btn btn-primary" href="mailto:jyr@hanmail.net?subject=%5B%EA%B0%80%EA%B5%AC%EC%97%B0%EA%B5%AC%EC%86%8C%5D%20%EA%B0%80%EA%B5%AC%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98">가구 상담 문의</a>
   </nav>
 
-  <p class="foot">GAGULAB.CO.KR</p>
+  <footer class="foot">FURNITURE DESIGN STUDIO · GAGULAB.CO.KR</footer>
 </main>
 </body>
 </html>
